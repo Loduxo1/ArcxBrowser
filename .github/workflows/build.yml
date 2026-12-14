@@ -15,7 +15,7 @@ jobs:
       - run: |
           unzip -q ArcxBrowser.zip
           cd ArcxBrowser
-          gradle assembleDebug --no-daemon
+                    gradle assembleDebug --no-daemon || (sleep 30 && gradle assembleDebug --no-daemon) || (sleep 60 && gradle assembleDebug --no-daemon)
       - uses: actions/upload-artifact@v4
         with:
           name: Arcx-apk
